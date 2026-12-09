@@ -403,17 +403,17 @@ export default function KhoGayeScene({
                 <h3
                   className="font-serif"
                   style={{
-                    fontSize: 'clamp(2.4rem, 5vw, 3.4rem)',
-                    letterSpacing: '0.08em',
+                    fontSize: 'clamp(2.2rem, 4.8vw, 3.1rem)',
+                    letterSpacing: '0.04em',
                     color: '#f8efe2',
                     margin: '1.25rem 0 0.4rem',
                   }}
                 >
-                  KHO GAYE ♡
+                  A Little Surprise ♡
                 </h3>
 
                 <p style={{ fontSize: '0.92rem', color: '#cbb39b', marginBottom: '1.6rem' }}>
-                  Press play, Baby.
+                  Press play and listen closely, Baby.
                 </p>
 
                 <motion.button
@@ -490,7 +490,7 @@ export default function KhoGayeScene({
 
                   <div>
                     <div style={{ fontSize: '0.95rem', fontWeight: 600, color: '#f8efe2' }}>
-                      Kho Gaye ♡
+                      Our Little Song ♡
                     </div>
                     <div style={{ fontSize: '0.76rem', color: '#c7b099' }}>
                       {formatTime(currentTime)} / {formatTime(duration)}
@@ -953,7 +953,7 @@ export default function KhoGayeScene({
                           cursor: 'pointer',
                         }}
                       >
-                        Replay Kho Gaye ♡
+                        Play it one more time ♡
                       </button>
                     </div>
                   </motion.div>

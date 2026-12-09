@@ -48,7 +48,7 @@ export default function FloatingControls({
           }}
         >
           <Music size={14} color="#d9b984" />
-          <span>Kho Gaye • Pause</span>
+          <span>Our Song • Pause</span>
         </button>
       )}
 
