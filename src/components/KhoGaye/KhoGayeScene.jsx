@@ -10,6 +10,17 @@ import {
 import { khoGayeAudio } from './KhoGayeAudioEngine';
 import WaveformVisualizer from './WaveformVisualizer';
 
+const FLASHBACK_MEMORIES = [
+  { src: '/photos/photo-03.jpg', caption: 'Right where I always want to be.' },
+  { src: '/photos/photo-08.jpg', caption: 'The safest place in the world.' },
+  { src: '/photos/photo-09.jpg', caption: 'My favourite hand to hold.' },
+  { src: '/photos/photo-13.jpg', caption: 'A picture I could look at forever.' },
+  { src: '/photos/photo-05.jpg', caption: 'My favourite view, always.' },
+  { src: '/photos/photo-15.jpg', caption: 'Looking at you is my favourite habit.' },
+  { src: '/photos/photo-11.jpg', caption: 'Ordinary moments feel softer with you.' },
+  { src: '/photos/photo-16.jpg', caption: 'My favourite little Cutue. ♡' },
+];
+
 function formatTime(sec) {
   if (!Number.isFinite(sec) || sec < 0) return '00:00';
   const m = Math.floor(sec / 60);
@@ -167,6 +178,12 @@ export default function KhoGayeScene({
     () => KHO_GAYE_LYRICS.filter((l) => l.page === activePage),
     [activePage]
   );
+
+  // Smoothly cycle through our couple photos as a romantic flashback while the song plays
+  const flashbackIdx = useMemo(() => {
+    return Math.floor(currentTime / 14) % FLASHBACK_MEMORIES.length;
+  }, [currentTime]);
+  const activeFlashback = FLASHBACK_MEMORIES[flashbackIdx];
 
   const handlePageDragEnd = (_, info) => {
     if (info.offset.x < -55) {
@@ -760,35 +777,120 @@ export default function KhoGayeScene({
                   )}
                 </AnimatePresence>
 
-                {/* Diary Page Content: Lyrics (Pages 1-4) OR Final Message (Page 5) */}
+                {/* Diary Page Content: Lyrics + Romantic Flashback (Pages 1-4) OR Final Message (Page 5) */}
                 {activePage <= 4 ? (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '1.15rem', minHeight: '220px', justifyContent: 'center' }}>
-                    {pageLyrics.map((line) => {
-                      const isCurrent = activeLyric?.id === line.id;
-                      const isPast = currentTime >= line.end;
-                      return (
-                        <motion.p
-                          key={line.id}
-                          animate={{
-                            opacity: isCurrent ? 1 : isPast ? 0.52 : 0.36,
-                            scale: isCurrent ? 1.03 : 1,
+                  <div
+                    style={{
+                      display: 'grid',
+                      gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
+                      gap: '1.75rem',
+                      alignItems: 'center',
+                    }}
+                  >
+                    {/* Left Diary Page: Romantic Couple Flashback Polaroid */}
+                    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                      <span
+                        style={{
+                          fontSize: '0.7rem',
+                          letterSpacing: '0.16em',
+                          textTransform: 'uppercase',
+                          color: '#8c5a3c',
+                          marginBottom: '0.55rem',
+                        }}
+                      >
+                        Our Memories • Flashback {String(flashbackIdx + 1).padStart(2, '0')} / {String(FLASHBACK_MEMORIES.length).padStart(2, '0')}
+                      </span>
+
+                      <motion.button
+                        type="button"
+                        onClick={() => setLightboxSrc(activeFlashback.src)}
+                        whileHover={{ scale: 1.02 }}
+                        style={{
+                          position: 'relative',
+                          background: '#fffaf2',
+                          border: '1px solid rgba(140, 90, 60, 0.28)',
+                          borderRadius: '8px',
+                          padding: '0.65rem 0.65rem 1.15rem',
+                          boxShadow: '0 14px 32px rgba(54, 36, 28, 0.18)',
+                          cursor: 'pointer',
+                          width: '100%',
+                          maxWidth: '280px',
+                          transform: 'rotate(-1.5deg)',
+                        }}
+                      >
+                        <div
+                          style={{
+                            width: '100%',
+                            aspectRatio: '4 / 4.4',
+                            overflow: 'hidden',
+                            borderRadius: '4px',
+                            background: '#e9dccb',
                           }}
-                          transition={{ duration: 0.45 }}
+                        >
+                          <AnimatePresence mode="wait">
+                            <motion.img
+                              key={activeFlashback.src}
+                              src={activeFlashback.src}
+                              alt={activeFlashback.caption}
+                              initial={{ opacity: 0, scale: 1.07 }}
+                              animate={{ opacity: 1, scale: 1 }}
+                              exit={{ opacity: 0 }}
+                              transition={{ duration: 1.1, ease: 'easeOut' }}
+                              style={{
+                                width: '100%',
+                                height: '100%',
+                                objectFit: 'cover',
+                                objectPosition: 'center 25%',
+                                filter: 'sepia(0.18) contrast(1.03)',
+                                display: 'block',
+                              }}
+                            />
+                          </AnimatePresence>
+                        </div>
+
+                        <p
                           className="font-hand"
                           style={{
-                            fontSize: isCurrent
-                              ? 'clamp(1.75rem, 3.8vw, 2.35rem)'
-                              : 'clamp(1.38rem, 2.8vw, 1.75rem)',
-                            color: isCurrent ? '#2b1810' : '#6e5243',
-                            textShadow: isCurrent ? '0 0 18px rgba(217, 185, 132, 0.7)' : 'none',
-                            lineHeight: 1.35,
+                            marginTop: '0.7rem',
+                            fontSize: '1.28rem',
+                            color: '#4a3226',
                             textAlign: 'center',
                           }}
                         >
-                          {line.text}
-                        </motion.p>
-                      );
-                    })}
+                          {activeFlashback.caption}
+                        </p>
+                      </motion.button>
+                    </div>
+
+                    {/* Right Diary Page: Synced Handwritten Lyrics */}
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.05rem', minHeight: '240px', justifyContent: 'center' }}>
+                      {pageLyrics.map((line) => {
+                        const isCurrent = activeLyric?.id === line.id;
+                        const isPast = currentTime >= line.end;
+                        return (
+                          <motion.p
+                            key={line.id}
+                            animate={{
+                              opacity: isCurrent ? 1 : isPast ? 0.52 : 0.38,
+                              scale: isCurrent ? 1.03 : 1,
+                            }}
+                            transition={{ duration: 0.45 }}
+                            className="font-hand"
+                            style={{
+                              fontSize: isCurrent
+                                ? 'clamp(1.65rem, 3.2vw, 2.15rem)'
+                                : 'clamp(1.32rem, 2.4vw, 1.62rem)',
+                              color: isCurrent ? '#2b1810' : '#6e5243',
+                              textShadow: isCurrent ? '0 0 18px rgba(217, 185, 132, 0.7)' : 'none',
+                              lineHeight: 1.35,
+                              textAlign: 'center',
+                            }}
+                          >
+                            {line.text}
+                          </motion.p>
+                        );
+                      })}
+                    </div>
                   </div>
                 ) : (
                   /* Page 5: Final Personal Message */
