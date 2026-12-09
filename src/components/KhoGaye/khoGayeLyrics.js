@@ -1,15 +1,15 @@
 // ============================================================================
-// EXACT LYRICS & TIMESTAMPS FOR "KHO GAYE" (Kho Gaye (PenduJatt.dev).mp3, 03:17)
-// Tuned directly against the uploaded audio file.
+// EXACT LYRICS & TIMESTAMPS FOR "KHO GAYE" (Kho Gaye (PenduJatt.dev).mp3, 197.76s)
+// Measured directly from the audio energy/beat envelope of the uploaded MP3.
 // ============================================================================
 
 export const KHO_GAYE_LYRICS = [
-  // Page 1 — Opening Verse & First Refrain
+  // Page 1 — Opening Verse & First Refrain (12.2s – 50.5s)
   {
     id: 1,
     page: 1,
-    start: 11.5,
-    end: 17.5,
+    start: 12.2,
+    end: 18.2,
     text: 'Aa gira aasmaan, dil gawaah hai',
     highlight: ['dil gawaah'],
     moment: 'opening',
@@ -17,8 +17,8 @@ export const KHO_GAYE_LYRICS = [
   {
     id: 2,
     page: 1,
-    start: 17.5,
-    end: 23.0,
+    start: 18.2,
+    end: 24.2,
     text: 'Saath tu na sahi, dil jawaan hai',
     highlight: ['dil jawaan'],
     moment: 'opening',
@@ -26,8 +26,8 @@ export const KHO_GAYE_LYRICS = [
   {
     id: 3,
     page: 1,
-    start: 23.0,
-    end: 28.5,
+    start: 24.2,
+    end: 31.0,
     text: 'Kaagaz ke panno pe main likh doon tera naam',
     highlight: ['tera naam'],
     moment: 'normal',
@@ -35,8 +35,8 @@ export const KHO_GAYE_LYRICS = [
   {
     id: 4,
     page: 1,
-    start: 28.5,
-    end: 34.0,
+    start: 31.0,
+    end: 37.8,
     text: 'Lakeeron mein hi rehta hai anjaam',
     highlight: ['Lakeeron'],
     moment: 'normal',
@@ -44,8 +44,8 @@ export const KHO_GAYE_LYRICS = [
   {
     id: 5,
     page: 1,
-    start: 34.0,
-    end: 39.5,
+    start: 37.8,
+    end: 44.0,
     text: 'Main tera, tu meri... dheere dheere se kho gaye',
     highlight: ['Main tera', 'tu meri'],
     moment: 'refrain',
@@ -53,19 +53,19 @@ export const KHO_GAYE_LYRICS = [
   {
     id: 6,
     page: 1,
-    start: 39.5,
-    end: 46.5,
+    start: 44.0,
+    end: 50.5,
     text: 'Kahin tu meri... dheere dheere se kho gaye',
     highlight: ['dheere dheere se kho gaye'],
     moment: 'khoGaye',
   },
 
-  // Page 2 — Second Verse & Refrain
+  // Page 2 — Second Verse & Refrain (62.8s – 113.5s)
   {
     id: 7,
     page: 2,
-    start: 57.0,
-    end: 62.5,
+    start: 62.8,
+    end: 69.0,
     text: 'Koshishon mein khushnaseebi na ho',
     highlight: ['khushnaseebi'],
     moment: 'quiet',
@@ -73,8 +73,8 @@ export const KHO_GAYE_LYRICS = [
   {
     id: 8,
     page: 2,
-    start: 62.5,
-    end: 68.5,
+    start: 69.0,
+    end: 75.5,
     text: 'Aahaton mein jab qareebi na ho',
     highlight: ['qareebi'],
     moment: 'quiet',
@@ -82,8 +82,8 @@ export const KHO_GAYE_LYRICS = [
   {
     id: 9,
     page: 2,
-    start: 68.5,
-    end: 74.0,
+    start: 75.5,
+    end: 81.5,
     text: 'Humne jo khoya dikhta nahi hai aankhon se',
     highlight: ['aankhon se'],
     moment: 'normal',
@@ -91,8 +91,8 @@ export const KHO_GAYE_LYRICS = [
   {
     id: 10,
     page: 2,
-    start: 74.0,
-    end: 79.5,
+    start: 81.5,
+    end: 87.5,
     text: 'Hanste main roya chhup kar teri hi baaton se',
     highlight: ['teri hi baaton se'],
     moment: 'normal',
@@ -100,26 +100,26 @@ export const KHO_GAYE_LYRICS = [
   {
     id: 11,
     page: 2,
-    start: 79.5,
-    end: 85.0,
+    start: 87.5,
+    end: 94.5,
     text: 'Kaagaz ke panno pe main likh doon tera naam',
     highlight: ['tera naam'],
-    moment: 'normal',
+    moment: 'quiet',
   },
   {
     id: 12,
     page: 2,
-    start: 85.0,
-    end: 90.5,
+    start: 94.5,
+    end: 101.0,
     text: 'Lakeeron mein hi likh de tu anjaam',
     highlight: ['likh de tu'],
-    moment: 'normal',
+    moment: 'quiet',
   },
   {
     id: 13,
     page: 2,
-    start: 90.5,
-    end: 96.0,
+    start: 101.0,
+    end: 107.0,
     text: 'Main tera, tu meri... dheere dheere se kho gaye',
     highlight: ['Main tera', 'tu meri'],
     moment: 'refrain',
@@ -127,37 +127,37 @@ export const KHO_GAYE_LYRICS = [
   {
     id: 14,
     page: 2,
-    start: 96.0,
-    end: 102.5,
+    start: 107.0,
+    end: 113.5,
     text: 'Kahin tu meri... dheere dheere se kho gaye hum',
     highlight: ['kho gaye hum'],
     moment: 'khoGaye',
   },
 
-  // Page 3 — Bridge ("Sochte the hum...")
+  // Page 3 — Bridge ("Sochte the hum...") & Soaring Vocal Hums (113.5s – 164.0s)
   {
     id: 15,
     page: 3,
-    start: 102.5,
-    end: 108.0,
+    start: 113.5,
+    end: 118.5,
     text: 'Sochte the hum ki kabhi bhi na roothein',
     highlight: ['kabhi bhi na roothein'],
-    moment: 'normal',
+    moment: 'quiet',
   },
   {
     id: 16,
     page: 3,
-    start: 108.0,
-    end: 114.0,
+    start: 118.5,
+    end: 127.0,
     text: 'Ki kabhi bhi na chhootein... kabhi bhi na',
     highlight: ['kabhi bhi na chhootein'],
-    moment: 'normal',
+    moment: 'quiet',
   },
   {
     id: 17,
     page: 3,
-    start: 114.0,
-    end: 120.0,
+    start: 127.0,
+    end: 133.5,
     text: 'Sochte the hum ki kabhi bhi na roothein',
     highlight: ['kabhi bhi na roothein'],
     moment: 'normal',
@@ -165,8 +165,8 @@ export const KHO_GAYE_LYRICS = [
   {
     id: 18,
     page: 3,
-    start: 120.0,
-    end: 128.0,
+    start: 133.5,
+    end: 140.0,
     text: 'Ki kabhi bhi na chhootein... kabhi bhi na',
     highlight: ['kabhi bhi na'],
     moment: 'normal',
@@ -174,19 +174,19 @@ export const KHO_GAYE_LYRICS = [
   {
     id: 19,
     page: 3,
-    start: 128.0,
-    end: 158.0,
+    start: 140.0,
+    end: 164.0,
     text: 'Hooo... (listen closely, Baby ♡)',
     highlight: ['Baby'],
     moment: 'quiet',
   },
 
-  // Page 4 — Final Refrain ("Dheere dheere se kho gaye hum...")
+  // Page 4 — Final Refrain ("Dheere dheere se kho gaye hum...", 164.0s – 197.76s)
   {
     id: 20,
     page: 4,
-    start: 158.0,
-    end: 164.0,
+    start: 164.0,
+    end: 170.5,
     text: 'Dheere dheere se kho gaye, dheere dheere se kho gaye hum',
     highlight: ['kho gaye hum'],
     moment: 'khoGaye',
@@ -194,8 +194,8 @@ export const KHO_GAYE_LYRICS = [
   {
     id: 21,
     page: 4,
-    start: 164.0,
-    end: 170.0,
+    start: 170.5,
+    end: 177.0,
     text: 'Dheere dheere se kho gaye, dheere dheere se kho gaye hum',
     highlight: ['Dheere dheere'],
     moment: 'final',
@@ -203,8 +203,8 @@ export const KHO_GAYE_LYRICS = [
   {
     id: 22,
     page: 4,
-    start: 170.0,
-    end: 177.0,
+    start: 177.0,
+    end: 183.5,
     text: 'Dheere dheere se kho gaye, dheere dheere se kho gaye hum',
     highlight: ['kho gaye hum'],
     moment: 'final',
@@ -212,8 +212,8 @@ export const KHO_GAYE_LYRICS = [
   {
     id: 23,
     page: 4,
-    start: 177.0,
-    end: 197.0,
+    start: 183.5,
+    end: 197.76,
     text: 'Dheere dheere se kho gaye hum... ♡',
     highlight: ['kho gaye hum'],
     moment: 'final',
@@ -235,4 +235,4 @@ export const KHO_GAYE_FINAL_MESSAGE = {
   closing: 'Now play it one more time, Babygurll.',
 };
 
-export const FAVOURITE_LYRIC_TIME = 34.0; // "Main tera, tu meri..."
+export const FAVOURITE_LYRIC_TIME = 37.8; // "Main tera, tu meri..."

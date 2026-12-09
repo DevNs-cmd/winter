@@ -100,6 +100,19 @@ export default function KhoGayeScene({
     }
   }, [isPlayingExternal]);
 
+  // 60 FPS lyric sync loop while playing (smoother than 250ms HTMLAudio timeupdate)
+  useEffect(() => {
+    if (!isPlaying) return;
+    let rafId;
+    const tick = () => {
+      const audio = khoGayeAudio.ensureInit();
+      setCurrentTime(audio.currentTime || 0);
+      rafId = requestAnimationFrame(tick);
+    };
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [isPlaying]);
+
   const handleOpenAndPlay = async () => {
     onSongStart?.();
     if (!diaryOpened && diaryCoverRef.current) {
