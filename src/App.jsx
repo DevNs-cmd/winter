@@ -9,9 +9,11 @@ import LoveLetter from './components/LoveLetter';
 import ComplimentMachine from './components/ComplimentMachine';
 import ComfortCorner from './components/ComfortCorner';
 import ForeverFlowerScene from './components/ForeverFlower/ForeverFlowerScene';
+import KhoGayeScene from './components/KhoGaye/KhoGayeScene';
 import FinalScene from './components/FinalScene';
 import FloatingControls from './components/FloatingControls';
 import { winterAudio } from './utils/winterAudio';
+import { khoGayeAudio } from './components/KhoGaye/KhoGayeAudioEngine';
 
 export default function App() {
   const [hasEntered, setHasEntered] = useState(false);
@@ -20,6 +22,8 @@ export default function App() {
   const [swirlMode, setSwirlMode] = useState(false);
   const [burstSignal, setBurstSignal] = useState(0);
   const [foundSurprises, setFoundSurprises] = useState([]);
+  const [khoGayePlaying, setKhoGayePlaying] = useState(false);
+  const [keepKhoGayePlaying, setKeepKhoGayePlaying] = useState(true);
 
   const registerSurprise = useCallback((id) => {
     setFoundSurprises((prev) => (prev.includes(id) ? prev : [...prev, id]));
@@ -41,6 +45,32 @@ export default function App() {
   const handleToggleAudio = () => {
     const playing = winterAudio.toggle();
     setIsPlaying(playing);
+    if (playing && khoGayePlaying) {
+      khoGayeAudio.pause();
+      setKhoGayePlaying(false);
+    }
+  };
+
+  const handleKhoGayeStart = () => {
+    if (isPlaying) {
+      winterAudio.stop();
+      setIsPlaying(false);
+    }
+  };
+
+  const handleToggleKhoGayeMini = async () => {
+    if (khoGayePlaying) {
+      khoGayeAudio.pause();
+      setKhoGayePlaying(false);
+    } else {
+      handleKhoGayeStart();
+      try {
+        await khoGayeAudio.play();
+        setKhoGayePlaying(true);
+      } catch {
+        // ignore
+      }
+    }
   };
 
   const handleFinalHug = () => {
@@ -124,6 +154,14 @@ export default function App() {
 
             <ForeverFlowerScene onSnowBurst={triggerSnowBurst} />
 
+            <KhoGayeScene
+              onSongStart={handleKhoGayeStart}
+              keepPlaying={keepKhoGayePlaying}
+              onToggleKeepPlaying={() => setKeepKhoGayePlaying((v) => !v)}
+              isPlayingExternal={khoGayePlaying}
+              onPlayStateChange={setKhoGayePlaying}
+            />
+
             <FinalScene onHug={handleFinalHug} />
           </motion.main>
         )}
@@ -135,6 +173,8 @@ export default function App() {
         isPlaying={isPlaying}
         onToggleAudio={handleToggleAudio}
         foundSurprises={foundSurprises}
+        khoGayePlaying={khoGayePlaying}
+        onToggleKhoGaye={handleToggleKhoGayeMini}
       />
     </div>
   );

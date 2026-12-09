@@ -1,5 +1,5 @@
 import React from 'react';
-import { Volume2, VolumeX, Sparkles } from 'lucide-react';
+import { Volume2, VolumeX, Sparkles, Music } from 'lucide-react';
 import { SURPRISE_ITEMS } from '../data/content';
 
 export default function FloatingControls({
@@ -7,6 +7,8 @@ export default function FloatingControls({
   onToggleAudio,
   foundSurprises,
   showControls,
+  khoGayePlaying,
+  onToggleKhoGaye,
 }) {
   if (!showControls) return null;
 
@@ -19,9 +21,37 @@ export default function FloatingControls({
         zIndex: 70,
         display: 'flex',
         alignItems: 'center',
-        gap: '0.6rem',
+        gap: '0.55rem',
+        flexWrap: 'wrap',
+        justifyContent: 'flex-end',
       }}
     >
+      {/* Floating Kho Gaye Mini-Control when playing */}
+      {khoGayePlaying && (
+        <button
+          type="button"
+          onClick={onToggleKhoGaye}
+          title="Pause Kho Gaye"
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '0.4rem',
+            padding: '0.52rem 0.9rem',
+            borderRadius: '999px',
+            background: 'rgba(42, 27, 21, 0.92)',
+            border: '1px solid rgba(217, 185, 132, 0.55)',
+            boxShadow: '0 8px 24px rgba(0, 0, 0, 0.28)',
+            fontSize: '0.8rem',
+            color: '#f8efe2',
+            fontWeight: 500,
+            cursor: 'pointer',
+          }}
+        >
+          <Music size={14} color="#d9b984" />
+          <span>Kho Gaye • Pause</span>
+        </button>
+      )}
+
       {/* Hidden Surprises Counter Pill */}
       <div
         title="Hidden little surprises scattered across your winter world"
@@ -46,7 +76,7 @@ export default function FloatingControls({
         </span>
       </div>
 
-      {/* Audio Toggle Button */}
+      {/* Winter Piano Audio Toggle Button */}
       <button
         type="button"
         onClick={onToggleAudio}
