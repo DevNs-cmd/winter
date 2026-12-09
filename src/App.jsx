@@ -8,7 +8,7 @@ import PhotoGallery from './components/PhotoGallery';
 import LoveLetter from './components/LoveLetter';
 import ComplimentMachine from './components/ComplimentMachine';
 import ComfortCorner from './components/ComfortCorner';
-import ForeverFlowerScene from './components/ForeverFlower/ForeverFlowerScene';
+import LittleBoutiqueScene from './components/LittleBoutique/LittleBoutiqueScene';
 import KhoGayeScene from './components/KhoGaye/KhoGayeScene';
 import FinalScene from './components/FinalScene';
 import FloatingControls from './components/FloatingControls';
@@ -152,7 +152,7 @@ export default function App() {
               onSnowBurst={triggerSnowBurst}
             />
 
-            <ForeverFlowerScene onSnowBurst={triggerSnowBurst} />
+            <LittleBoutiqueScene onSnowBurst={triggerSnowBurst} />
 
             <KhoGayeScene
               onSongStart={handleKhoGayeStart}
