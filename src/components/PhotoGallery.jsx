@@ -186,8 +186,8 @@ export default function PhotoGallery({ onSurprise, onSnowBurst }) {
           layout
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))',
-            gap: 'clamp(1.35rem, 3vw, 2.1rem)',
+            gridTemplateColumns: 'repeat(auto-fill, minmax(min(240px, 100%), 1fr))',
+            gap: 'clamp(1.15rem, 3vw, 2.1rem)',
             alignItems: 'start',
           }}
         >

@@ -36,9 +36,26 @@ html {
 
 body {
   overflow-x: hidden;
+  width: 100%;
   min-height: 100vh;
   background: var(--warm-cream);
   selection-background-color: var(--blush-pink);
+}
+
+img, svg, canvas {
+  max-width: 100%;
+}
+
+/* Mobile responsive refinements */
+@media (max-width: 640px) {
+  .kho-gaye-diary-header {
+    padding-right: 0 !important;
+    padding-top: 1.75rem;
+  }
+  .kho-gaye-cover-stage {
+    padding-top: 3.5rem !important;
+    padding-bottom: 4.5rem !important;
+  }
 }
 
 ::selection {

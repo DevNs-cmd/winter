@@ -154,7 +154,7 @@ export default function TemperatureScene({ onWarmthBurst }) {
             }}
           >
             {/* Snowflakes that melt into flowers as closeness grows */}
-            <div style={{ position: 'relative', width: '130px', height: '148px' }}>
+            <div style={{ position: 'relative', width: 'clamp(96px, 24vw, 130px)', height: 'clamp(112px, 27vw, 148px)' }}>
               <svg viewBox="0 0 130 148" style={{ width: '100%', height: '100%', overflow: 'visible' }}>
                 {/* Cold aura */}
                 <circle
@@ -274,7 +274,7 @@ export default function TemperatureScene({ onWarmthBurst }) {
               alignItems: 'center',
             }}
           >
-            <div style={{ position: 'relative', width: '130px', height: '148px' }}>
+            <div style={{ position: 'relative', width: 'clamp(96px, 24vw, 130px)', height: 'clamp(112px, 27vw, 148px)' }}>
               <svg viewBox="0 0 130 148" style={{ width: '100%', height: '100%', overflow: 'visible' }}>
                 {/* Warm golden aura */}
                 <circle

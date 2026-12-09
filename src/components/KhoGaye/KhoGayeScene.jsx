@@ -283,6 +283,7 @@ export default function KhoGayeScene({
             >
               {/* Wooden Table Stage with Closed Diary + Coffee Cup + Tucked Photo */}
               <div
+                className="kho-gaye-cover-stage"
                 style={{
                   position: 'relative',
                   width: '100%',
@@ -640,6 +641,7 @@ export default function KhoGayeScene({
 
                 {/* Top Margin Interactive Polaroids, Dried Flower & Handwritten Heart */}
                 <div
+                  className="kho-gaye-diary-header"
                   style={{
                     display: 'flex',
                     alignItems: 'center',
@@ -795,8 +797,8 @@ export default function KhoGayeScene({
                   <div
                     style={{
                       display: 'grid',
-                      gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
-                      gap: '1.75rem',
+                      gridTemplateColumns: 'repeat(auto-fit, minmax(min(250px, 100%), 1fr))',
+                      gap: '1.5rem',
                       alignItems: 'center',
                     }}
                   >
