@@ -47,16 +47,45 @@ export default function TemperatureScene({ onWarmthBurst }) {
         background: 'linear-gradient(180deg, #dceaf5 0%, #eaf2f8 50%, #fdf7ef 100%)',
       }}
     >
-      {/* Dynamic warm cream & blush overlay as they get closer */}
+      {/* Winteristic Snowing Background Image */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: 'absolute',
+          inset: 0,
+          backgroundImage: 'url(/images/temp-cold-winter.jpg)',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          filter: 'brightness(1.04) saturate(0.95)',
+          pointerEvents: 'none',
+        }}
+      />
+
+      {/* Dynamic Warm Romantic Comfort Background Crossfade */}
       <div
         aria-hidden="true"
         style={{
           position: 'absolute',
           inset: 0,
           opacity: warmOpacity,
-          transition: 'opacity 0.6s ease',
-          background:
-            'radial-gradient(circle at 50% 55%, rgba(255, 226, 186, 0.75) 0%, rgba(252, 224, 232, 0.78) 48%, rgba(253, 247, 239, 0.96) 100%)',
+          transition: 'opacity 0.9s ease',
+          backgroundImage: 'url(/images/temp-warm-love.jpg)',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          pointerEvents: 'none',
+        }}
+      />
+
+      {/* Soft readable veil */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: 'absolute',
+          inset: 0,
+          background: isTogether
+            ? 'radial-gradient(circle at 50% 45%, rgba(255, 245, 238, 0.72) 0%, rgba(253, 236, 240, 0.58) 65%, rgba(253, 247, 239, 0.85) 100%)'
+            : 'radial-gradient(circle at 50% 45%, rgba(242, 248, 255, 0.74) 0%, rgba(226, 239, 250, 0.6) 65%, rgba(253, 247, 239, 0.86) 100%)',
+          transition: 'background 0.8s ease',
           pointerEvents: 'none',
         }}
       />
@@ -138,10 +167,10 @@ export default function TemperatureScene({ onWarmthBurst }) {
             onDrag={handleDrag}
             animate={
               isTogether
-                ? { x: 'clamp(68px, 16vw, 165px)', scale: 1.03 }
-                : { x: 0, scale: 1 }
+                ? { x: 'clamp(76px, 21vw, 255px)', scale: 1.05, rotate: 4 }
+                : { x: 0, scale: 1, rotate: 0 }
             }
-            transition={{ type: 'spring', stiffness: 120, damping: 16 }}
+            transition={{ type: 'spring', stiffness: 110, damping: 16 }}
             style={{
               position: 'relative',
               zIndex: 12,
@@ -216,7 +245,7 @@ export default function TemperatureScene({ onWarmthBurst }) {
                 marginTop: '-4px',
               }}
             >
-              {isTogether ? 'Warm & happy ♡' : 'Drag me closer →'}
+              {isTogether ? 'Finally warm... right next to you ♡' : 'Drag me closer →'}
             </span>
           </motion.div>
 
@@ -262,10 +291,10 @@ export default function TemperatureScene({ onWarmthBurst }) {
           <motion.div
             animate={
               isTogether
-                ? { x: 'clamp(-165px, -16vw, -68px)', scale: 1.03 }
-                : { x: 0, scale: 1 }
+                ? { x: 'clamp(-255px, -21vw, -76px)', scale: 1.05, rotate: -3 }
+                : { x: 0, scale: 1, rotate: 0 }
             }
-            transition={{ type: 'spring', stiffness: 120, damping: 16 }}
+            transition={{ type: 'spring', stiffness: 110, damping: 16 }}
             style={{
               position: 'relative',
               zIndex: 11,
